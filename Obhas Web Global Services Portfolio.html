@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obhas Web Global Services | Full-Stack Web, IT Support, Cloud & Real Estate</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#040a18',
+              900: '#060d1f',
+              800: '#0a1633',
+              700: '#0f2046',
+            },
+            brand: {
+              blue: '#2563eb',
+              sky: '#38bdf8',
+              yellow: '#facc15',
+              green: '#22c55e',
+              red: '#ef4444',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Smooth Reveal Animations aligned with Deep Navy + Brand Palette */
+    body {
+      background-color: #060d1f;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(10, 22, 51, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(250, 204, 21, 0.55);
+      box-shadow: 0 18px 40px -15px rgba(37, 99, 235, 0.35);
+    }
+
+    .glass-nav {
+      background: rgba(6, 13, 31, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+    }
+
+    /* Scroll-triggered Reveal Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typing Cursor Blink */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.15em;
+      background-color: #facc15;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Subtle Grid Overlay */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040a18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #facc15;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-yellow-400/30 selection:text-yellow-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Floating WhatsApp Quick-Chat Button -->
+  <a href="https://wa.me/2348187924887?text=Hello%20Obha%2C%20I%20visited%20Obhas%20Web%20Global%20Services%20and%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#22c55e] hover:bg-[#16a34a] text-navy-950 font-bold text-xs sm:text-sm shadow-xl shadow-green-500/30 hover:scale-105 transition-all">
+    <i class="fa-brands fa-whatsapp text-xl"></i>
+    <span class="hidden sm:inline">WhatsApp Obha</span>
+  </a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo with Official Custom OB Emblem -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-12 h-11 rounded-xl bg-navy-800/90 border border-yellow-400/30 p-1 flex items-center justify-center shadow-lg shadow-blue-600/20 group-hover:scale-105 transition-transform">
+            <!-- Custom OB Emblem SVG matching Yellow, Blue, Green & Red Design -->
+            <svg viewBox="0 0 140 105" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="OBHAS Logo">
+              <!-- Roofline over O (Yellow + Green window) -->
+              <path d="M23 27 L45 10 L67 27" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="57" y="13" width="4" height="8" fill="#facc15" rx="1"/>
+              <rect x="41" y="21" width="3.5" height="3.5" fill="#22c55e"/>
+              <rect x="46" y="21" width="3.5" height="3.5" fill="#22c55e"/>
+              <rect x="41" y="26" width="3.5" height="3.5" fill="#22c55e"/>
+              <rect x="46" y="26" width="3.5" height="3.5" fill="#22c55e"/>
+              <!-- O Ring: Blue + Yellow + Green -->
+              <path d="M45 33 A26 26 0 1 0 70 64" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/>
+              <path d="M21 51 A26 26 0 0 1 70 55" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+              <path d="M35 81 A26 26 0 0 0 69 65" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round"/>
+              <!-- Monitor </> inside O -->
+              <rect x="36" y="50" width="18" height="12" rx="2" fill="#060d1f" stroke="#22c55e" stroke-width="2"/>
+              <text x="45" y="58.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="7" font-weight="bold">&lt;/&gt;</text>
+              <line x1="41" y1="65" x2="49" y2="65" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+              <!-- B Letter: Green core with Yellow outer contour -->
+              <path d="M76 33 H96 C106 33 111 39 111 46 C111 52 106 56 101 58 C108 60 113 65 113 73 C113 82 106 87 95 87 H76 Z" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M75 34 H93 C102 34 107 39 107 46 C107 52 102 56 95 58 C103 60 109 65 109 73 C109 81 102 86 92 86 H75 Z" fill="#22c55e"/>
+              <path d="M84 43 H92 C96 43 98 45 98 48 C98 51 96 53 92 53 H84 Z" fill="#060d1f"/>
+              <path d="M84 63 H93 C98 63 100 66 100 70 C100 74 98 77 93 77 H84 Z" fill="#060d1f"/>
+              <!-- Diagonal Green Network Link Node -->
+              <line x1="28" y1="74" x2="90" y2="48" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="90" cy="48" r="4.5" fill="#22c55e" stroke="#060d1f" stroke-width="1.5"/>
+              <!-- Red Accent Network Node on B -->
+              <line x1="107" y1="73" x2="122" y2="62" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="107" cy="73" r="4.5" fill="#ef4444"/>
+              <circle cx="122" cy="62" r="4.5" fill="#ef4444"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-extrabold text-white tracking-tight text-base sm:text-lg block leading-none">OBHAS</span>
+            <span class="text-[11px] font-mono text-yellow-400 tracking-wider uppercase">Web Global Services</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#home" class="nav-link hover:text-yellow-400 transition-colors py-1">Home</a>
+          <a href="#about" class="nav-link hover:text-yellow-400 transition-colors py-1">About &amp; CAC</a>
+          <a href="#services" class="nav-link hover:text-yellow-400 transition-colors py-1">Services</a>
+          <a href="#projects" class="nav-link hover:text-yellow-400 transition-colors py-1">Portfolio</a>
+          <a href="#connect" class="nav-link hover:text-yellow-400 transition-colors py-1">Connect</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://wa.me/2348187924887" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-green-500/15 hover:bg-green-500/25 text-green-400 border border-green-500/30 transition-all flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>08187924887</span>
+          </a>
+          <a href="#connect" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-yellow-400 via-green-400 to-sky-400 text-navy-950 hover:opacity-95 shadow-lg shadow-blue-600/25 transition-all">
+            Hire / Inquire
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-yellow-400 transition-colors">
+          <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-yellow-400 font-medium">About &amp; CAC Registration</a>
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Core Services</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Featured Work</a>
+      <a href="#connect" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Socials &amp; Contact</a>
+      <div class="pt-3 flex flex-col gap-2">
+        <a href="https://wa.me/2348187924887" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl text-sm font-bold bg-green-500 text-navy-950 flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: 08187924887
+        </a>
+        <a href="#connect" class="mobile-nav-link w-full py-3 rounded-xl text-sm font-bold text-center bg-gradient-to-r from-yellow-400 to-sky-400 text-navy-950">
+          Start a Project
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH INTERACTIVE MULTI-COLOR NETWORK PARTICLE CANVAS -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-grid-pattern">
+    <!-- Ambient Glowing Mesh Orbs (Blue, Green, Yellow, Subtle Red) -->
+    <div class="absolute top-1/4 -left-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute bottom-1/4 -right-24 w-96 h-96 bg-green-500/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Interactive HTML5 Constellation Canvas -->
+    <canvas id="network-canvas" class="absolute inset-0 w-full h-full pointer-events-auto opacity-85"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8">
+          <!-- CAC Verified Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-blue-500/15 border border-yellow-400/35 text-yellow-300 text-xs sm:text-sm font-mono mb-6 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+            <span>CAC REGISTERED • BN: 9790657</span>
+            <span class="text-slate-500">|</span>
+            <span class="text-red-400 font-semibold">TIN: 2622420686155</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-5">
+            OBHAS <br class="hidden sm:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-green-400 to-sky-400">
+              Web Global Services
+            </span>
+          </h1>
+
+          <!-- Dynamic Typing Subtitle -->
+          <div class="text-lg sm:text-2xl font-mono text-slate-200 mb-6 min-h-[2.25rem] flex items-center">
+            <span class="text-yellow-400 mr-2">&gt;</span>
+            <span id="typed-role" class="font-semibold text-white"></span>
+            <span class="typing-cursor"></span>
+          </div>
+
+          <!-- Value Proposition Description -->
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-9">
+            Founded by <strong class="text-yellow-300">Obha (Owolola Gabriel)</strong>—delivering full-stack web applications, responsive e-commerce storefronts, reliable IT support, networking &amp; cloud solutions, and strategic real estate ventures.
+          </p>
+
+          <!-- Primary Call To Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 mb-12">
+            <a href="#projects" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-green-400 to-sky-400 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl shadow-blue-600/25 hover:-translate-y-0.5 transition-all flex items-center gap-2.5">
+              <span>Explore Our Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="https://wa.me/2348187924887" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-green-500/20 hover:bg-green-500/30 border border-green-400/40 text-green-300 font-bold text-sm sm:text-base hover:-translate-y-0.5 transition-all flex items-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-xl text-green-400"></i>
+              <span>08187924887</span>
+            </a>
+            <a href="https://www.linkedin.com/in/owolola-gabriel-446812213" target="_blank" rel="noopener noreferrer" class="px-5 py-4 rounded-2xl glass-card text-slate-200 hover:text-sky-300 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+              <i class="fa-brands fa-linkedin text-sky-400 text-lg"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Showcase Card: Official Brand Emblem -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="glass-card rounded-3xl p-8 border-yellow-400/30 text-center max-w-sm w-full animate-float relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-red-500/15 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <!-- Large Official OB Emblem -->
+            <div class="w-44 h-36 mx-auto mb-4">
+              <svg viewBox="0 0 140 105" class="w-full h-full drop-shadow-[0_10px_22px_rgba(37,99,235,0.45)]" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23 27 L45 10 L67 27" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="57" y="13" width="4" height="8" fill="#facc15" rx="1"/>
+                <rect x="41" y="21" width="3.5" height="3.5" fill="#22c55e"/>
+                <rect x="46" y="21" width="3.5" height="3.5" fill="#22c55e"/>
+                <rect x="41" y="26" width="3.5" height="3.5" fill="#22c55e"/>
+                <rect x="46" y="26" width="3.5" height="3.5" fill="#22c55e"/>
+                <path d="M45 33 A26 26 0 1 0 70 64" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/>
+                <path d="M21 51 A26 26 0 0 1 70 55" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+                <path d="M35 81 A26 26 0 0 0 69 65" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round"/>
+                <rect x="36" y="50" width="18" height="12" rx="2" fill="#060d1f" stroke="#22c55e" stroke-width="2"/>
+                <text x="45" y="58.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="7" font-weight="bold">&lt;/&gt;</text>
+                <line x1="41" y1="65" x2="49" y2="65" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+                <path d="M76 33 H96 C106 33 111 39 111 46 C111 52 106 56 101 58 C108 60 113 65 113 73 C113 82 106 87 95 87 H76 Z" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M75 34 H93 C102 34 107 39 107 46 C107 52 102 56 95 58 C103 60 109 65 109 73 C109 81 102 86 92 86 H75 Z" fill="#22c55e"/>
+                <path d="M84 43 H92 C96 43 98 45 98 48 C98 51 96 53 92 53 H84 Z" fill="#060d1f"/>
+                <path d="M84 63 H93 C98 63 100 66 100 70 C100 74 98 77 93 77 H84 Z" fill="#060d1f"/>
+                <line x1="28" y1="74" x2="90" y2="48" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="90" cy="48" r="4.5" fill="#22c55e" stroke="#060d1f" stroke-width="1.5"/>
+                <line x1="107" y1="73" x2="122" y2="62" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="107" cy="73" r="4.5" fill="#ef4444"/>
+                <circle cx="122" cy="62" r="4.5" fill="#ef4444"/>
+              </svg>
+            </div>
+
+            <div class="text-2xl font-extrabold tracking-wide text-white">OBHAS</div>
+            <div class="text-xs font-mono tracking-widest text-yellow-400 uppercase mt-1 mb-4">WEB GLOBAL SERVICES</div>
+            <div class="flex items-center justify-center gap-2 text-[11px] font-mono">
+              <span class="px-2.5 py-1 rounded-md bg-blue-500/20 text-sky-300">Web Dev</span>
+              <span class="px-2.5 py-1 rounded-md bg-green-500/20 text-green-300">IT &amp; Cloud</span>
+              <span class="px-2.5 py-1 rounded-md bg-yellow-400/20 text-yellow-300">Real Estate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Capabilities Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-yellow-400">
+          <div class="text-yellow-400 text-xs font-mono uppercase tracking-wider mb-1">Registered Entity</div>
+          <div class="text-white font-bold text-sm sm:text-base">CAC BN 9790657</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-500">
+          <div class="text-sky-400 text-xs font-mono uppercase tracking-wider mb-1">Web &amp; Software</div>
+          <div class="text-white font-bold text-sm sm:text-base">Full-Stack &amp; AI Apps</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-green-500">
+          <div class="text-green-400 text-xs font-mono uppercase tracking-wider mb-1">Infrastructure</div>
+          <div class="text-white font-bold text-sm sm:text-base">IT Support &amp; Cloud</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-red-500">
+          <div class="text-red-400 text-xs font-mono uppercase tracking-wider mb-1">Property Ventures</div>
+          <div class="text-white font-bold text-sm sm:text-base">Ocean View Real Estate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CORPORATE REGISTRATION SECTION -->
+  <section id="about" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Narrative -->
+        <div class="lg:col-span-7 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-500/15 border border-green-500/30 text-green-400 text-xs font-mono uppercase tracking-wider mb-4">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>About Obha &amp; Corporate Credentials</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-6">
+            Bridging Software Engineering, IT Infrastructure &amp; Real Estate
+          </h2>
+          <p class="text-slate-300 leading-relaxed mb-5 text-base sm:text-lg">
+            Founded by <strong class="text-yellow-300">Obha (Owolola Gabriel)</strong>, <strong class="text-sky-400">OBHAS WEB GLOBAL SERVICES</strong> is an officially registered Nigerian technology and software enterprise focused on practical digital transformation, reliable technical operations, and modern property solutions.
+          </p>
+          <p class="text-slate-400 leading-relaxed mb-8">
+            Backed by hands-on experience in full-stack web development, responsive e-commerce architecture, technical tutoring, and formal training in <span class="text-slate-200 font-medium">Networking and Cloud Computing</span>, Obha helps businesses stay online, secure, and scalable—while expanding property access through <span class="text-slate-200 font-medium">Ocean View Real Estate Agency</span>.
+          </p>
+
+          <!-- Core Pillars Pills -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/70 border border-blue-500/20">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">Modern Web Deployment</h3>
+                <p class="text-xs text-slate-400 mt-1">Production-ready web apps deployed via GitHub &amp; Vercel with clean UI/UX.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/70 border border-green-500/20">
+              <div class="w-10 h-10 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">Networking &amp; IT Support</h3>
+                <p class="text-xs text-slate-400 mt-1">Routing, switching, hardware diagnostics, monitoring &amp; data protection.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Verified CAC Registration Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border-yellow-400/30">
+            <div class="absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br from-blue-500/25 to-green-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-green-500/20 border border-green-500/35 flex items-center justify-center text-green-400">
+                  <i class="fa-solid fa-certificate text-xl"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono text-yellow-400 uppercase tracking-wider block">Verified Registration</span>
+                  <h3 class="text-white font-bold text-base">Corporate Affairs Commission</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-green-500/20 text-green-300 font-mono text-xs font-semibold">ACTIVE</span>
+            </div>
+
+            <dl class="space-y-4 text-sm">
+              <div class="flex justify-between items-center py-2 border-b border-white/5">
+                <dt class="text-slate-400">Business Name</dt>
+                <dd class="font-bold text-white text-right">OBHAS WEB GLOBAL SERVICES</dd>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-white/5">
+                <dt class="text-slate-400">Registration No.</dt>
+                <dd class="font-mono font-semibold text-yellow-400">BN 9790657</dd>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-white/5">
+                <dt class="text-slate-400">Tax ID (TIN)</dt>
+                <dd class="font-mono font-semibold text-sky-400">2622420686155</dd>
+              </div>
+              <div class="flex justify-between items-center py-2 border-b border-white/5">
+                <dt class="text-slate-400">Nature of Business</dt>
+                <dd class="font-medium text-slate-200">Technology &amp; Software</dd>
+              </div>
+              <div class="flex justify-between items-center py-2">
+                <dt class="text-slate-400">Act</dt>
+                <dd class="font-medium text-slate-200 text-right">CAMA 2020 (Nigeria)</dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+              <span>Registered: Aug 20, 2026</span>
+              <span class="text-green-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check"></i> CAC Certified
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SERVICES & EXPERTISE SECTION -->
+  <section id="services" class="py-20 sm:py-28 bg-navy-800/40 border-y border-blue-500/15 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-yellow-400 font-mono text-xs uppercase tracking-widest">What We Do</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+          Multi-Disciplinary Services &amp; Solutions
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Comprehensive technical execution and business ventures tailored for startups, enterprises, and property clients.
+        </p>
+      </div>
+
+      <!-- 4-Card Services Grid -->
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Service 1: Full-Stack Web Development (Blue) -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 reveal tilt-card group border-t-2 border-t-blue-500">
+          <div class="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-sky-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Full-Stack Web Development</h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+            End-to-end design, engineering, and deployment of responsive web applications, high-converting e-commerce storefronts, admin dashboards, and AI-enhanced prototypes.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-blue-500/15 text-xs font-mono text-sky-300 border border-blue-400/20">HTML5 / CSS3 / JS</span>
+            <span class="px-3 py-1 rounded-full bg-blue-500/15 text-xs font-mono text-sky-300 border border-blue-400/20">React &amp; Tailwind</span>
+            <span class="px-3 py-1 rounded-full bg-blue-500/15 text-xs font-mono text-sky-300 border border-blue-400/20">E-Commerce</span>
+            <span class="px-3 py-1 rounded-full bg-blue-500/15 text-xs font-mono text-sky-300 border border-blue-400/20">Vercel &amp; GitHub</span>
+          </div>
+        </div>
+
+        <!-- Service 2: IT Support & Technical Tutoring (Green) -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 reveal tilt-card group border-t-2 border-t-green-500">
+          <div class="w-14 h-14 rounded-2xl bg-green-500/20 border border-green-400/30 flex items-center justify-center text-green-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">IT Support &amp; Technical Tutoring</h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+            Reliable hardware and software diagnostics, workstation setup, system maintenance, troubleshooting, and structured practical tutoring in web development and IT fundamentals.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-green-500/15 text-xs font-mono text-green-300 border border-green-400/20">System Troubleshooting</span>
+            <span class="px-3 py-1 rounded-full bg-green-500/15 text-xs font-mono text-green-300 border border-green-400/20">Hardware &amp; OS Setup</span>
+            <span class="px-3 py-1 rounded-full bg-green-500/15 text-xs font-mono text-green-300 border border-green-400/20">Tech Mentorship</span>
+          </div>
+        </div>
+
+        <!-- Service 3: Networking & Cloud Computing (Red/Blue) -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 reveal tilt-card group border-t-2 border-t-red-500">
+          <div class="w-14 h-14 rounded-2xl bg-red-500/15 border border-red-400/30 flex items-center justify-center text-red-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Networking &amp; Cloud Computing</h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+            Network architecture configuration, routing &amp; switching, real-time network monitoring, cloud hosting deployment, and data protection best practices.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-red-500/15 text-xs font-mono text-red-300 border border-red-400/20">Routing &amp; Switching</span>
+            <span class="px-3 py-1 rounded-full bg-red-500/15 text-xs font-mono text-red-300 border border-red-400/20">Network Monitoring</span>
+            <span class="px-3 py-1 rounded-full bg-red-500/15 text-xs font-mono text-red-300 border border-red-400/20">Cloud &amp; Security</span>
+          </div>
+        </div>
+
+        <!-- Service 4: Real Estate & Property Ventures (Yellow) -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 reveal tilt-card group border-t-2 border-t-yellow-400">
+          <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/30 flex items-center justify-center text-yellow-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-building-user"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Real Estate &amp; Property Ventures</h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+            Operating through <strong class="text-yellow-300">Ocean View Real Estate Agency</strong>—connecting clients with residential and commercial properties while building digital property listing and management workflows.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-yellow-400/15 text-xs font-mono text-yellow-300 border border-yellow-400/20">Property Listings</span>
+            <span class="px-3 py-1 rounded-full bg-yellow-400/15 text-xs font-mono text-yellow-300 border border-yellow-400/20">Client Advisory</span>
+            <span class="px-3 py-1 rounded-full bg-yellow-400/15 text-xs font-mono text-yellow-300 border border-yellow-400/20">PropTech Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED WORK & CLICKABLE LIVE PROJECTS SECTION -->
+  <section id="projects" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-green-400 font-mono text-xs uppercase tracking-widest">Click Any Project To View &amp; Launch</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+            Featured Live Builds &amp; Visual Showcases
+          </h2>
+        </div>
+
+        <!-- Interactive Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-yellow-400 text-navy-950 transition-all">
+            All Work (5)
+          </button>
+          <button data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            E-Commerce
+          </button>
+          <button data-filter="webapp" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Web &amp; AI Apps
+          </button>
+          <button data-filter="realestate" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Real Estate
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid (Entire cards & preview banners are clickable!) -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="projects-grid">
+        
+        <!-- Project 1: EasyShop E-Commerce Platform -->
+        <article data-category="ecommerce webapp" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal group cursor-pointer">
+          <div>
+            <!-- Clickable Rich Visual UI Mockup Banner -->
+            <a href="https://easyshop-indol-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="block h-56 bg-gradient-to-br from-blue-900 via-navy-800 to-navy-950 relative p-4 border-b border-white/10 overflow-hidden">
+              <!-- Browser Frame Mockup -->
+              <div class="w-full h-full rounded-xl bg-navy-950/90 border border-white/15 p-3 flex flex-col justify-between shadow-2xl group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-sky-300 bg-blue-500/15 px-2 py-0.5 rounded">easyshop-indol-two.vercel.app</span>
+                </div>
+                <!-- Mini Storefront Visual Cards -->
+                <div class="grid grid-cols-3 gap-2 my-2">
+                  <div class="rounded-lg bg-gradient-to-b from-yellow-400/20 to-navy-800 border border-yellow-400/30 p-2 text-center">
+                    <i class="fa-solid fa-headphones text-yellow-400 text-base mb-1"></i>
+                    <div class="h-1.5 w-10 mx-auto bg-white/30 rounded"></div>
+                  </div>
+                  <div class="rounded-lg bg-gradient-to-b from-blue-500/20 to-navy-800 border border-blue-400/30 p-2 text-center">
+                    <i class="fa-solid fa-laptop text-sky-400 text-base mb-1"></i>
+                    <div class="h-1.5 w-10 mx-auto bg-white/30 rounded"></div>
+                  </div>
+                  <div class="rounded-lg bg-gradient-to-b from-green-500/20 to-navy-800 border border-green-400/30 p-2 text-center">
+                    <i class="fa-solid fa-mobile-screen text-green-400 text-base mb-1"></i>
+                    <div class="h-1.5 w-10 mx-auto bg-white/30 rounded"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-bag-shopping text-yellow-400"></i> EasyShop Marketplace</span>
+                  <span class="text-green-400 font-mono text-[10px]">LIVE &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Content -->
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <a href="https://easyshop-indol-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-white group-hover:text-yellow-400 transition-colors">
+                  EasyShop Storefront
+                </a>
+                <span class="px-2.5 py-0.5 rounded-full bg-green-500/20 text-green-300 text-[10px] font-mono">VERCEL</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Full-featured online marketplace inspired by modern African e-commerce platforms. Includes dynamic product catalog, cart management, admin dashboard, and an integrated AI shopping assistant.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-[11px] font-mono text-sky-300">E-Commerce</span>
+                <span class="px-2.5 py-1 rounded-md bg-yellow-400/15 text-[11px] font-mono text-yellow-300">Admin Portal</span>
+                <span class="px-2.5 py-1 rounded-md bg-green-500/15 text-[11px] font-mono text-green-300">AI Assistant</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex gap-2.5">
+            <a href="https://easyshop-indol-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-yellow-400 to-green-400 text-navy-950 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 hover:opacity-95">
+              <span>Visit Live Site</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+            <button onclick="openPreviewModal('EasyShop Storefront', 'https://easyshop-indol-two.vercel.app/', 'Full-featured e-commerce platform with product catalog, cart checkout, admin inventory portal, and AI shopping assistant.')" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-sky-300 text-xs font-mono transition-all" title="Interactive Preview">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2: Go Kitchen App (Vercel) -->
+        <article data-category="webapp ecommerce" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal group cursor-pointer">
+          <div>
+            <!-- Clickable Visual UI Mockup Banner -->
+            <a href="https://go-kitchen-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="block h-56 bg-gradient-to-br from-green-900/70 via-navy-800 to-navy-950 relative p-4 border-b border-white/10 overflow-hidden">
+              <div class="w-full h-full rounded-xl bg-navy-950/90 border border-white/15 p-3 flex flex-col justify-between shadow-2xl group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-green-300 bg-green-500/15 px-2 py-0.5 rounded">go-kitchen-app.vercel.app</span>
+                </div>
+                <!-- Mini Culinary Menu Visual Cards -->
+                <div class="grid grid-cols-3 gap-2 my-2">
+                  <div class="rounded-lg bg-gradient-to-b from-green-500/20 to-navy-800 border border-green-400/30 p-2 text-center">
+                    <i class="fa-solid fa-bowl-food text-green-400 text-base mb-1"></i>
+                    <div class="h-1.5 w-10 mx-auto bg-white/30 rounded"></div>
+                  </div>
+                  <div class="rounded-lg bg-gradient-to-b from-red-500/20 to-navy-800 border border-red-400/30 p-2 text-center">
+                    <i class="fa-solid fa-burger text-red-400 text-base mb-1"></i>
+                    <div class="h-1.5 w-10 mx-auto bg-white/30 rounded"></div>
+                  </div>
+                  <div class="rounded-lg bg-gradient-to-b from-yellow-400/20 to-navy-800 border border-yellow-400/30 p-2 text-center">
+                    <i class="fa-solid fa-utensils text-yellow-400 text-base mb-1"></i>
+                    <div class="h-1.5 w-10 mx-auto bg-white/30 rounded"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-kitchen-set text-green-400"></i> Go Kitchen Ordering</span>
+                  <span class="text-yellow-400 font-mono text-[10px]">LIVE &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <a href="https://go-kitchen-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-white group-hover:text-green-400 transition-colors">
+                  Go Kitchen Web App
+                </a>
+                <span class="px-2.5 py-0.5 rounded-full bg-green-500/20 text-green-300 text-[10px] font-mono">VERCEL</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Responsive culinary and food ordering web application engineered for fast browsing, seamless meal discovery, and intuitive user interaction across mobile and desktop devices.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-green-500/15 text-[11px] font-mono text-green-300">Web Application</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-[11px] font-mono text-sky-300">Responsive UI</span>
+                <span class="px-2.5 py-1 rounded-md bg-yellow-400/15 text-[11px] font-mono text-yellow-300">Food Tech</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex gap-2.5">
+            <a href="https://go-kitchen-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-green-400 to-sky-400 text-navy-950 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 hover:opacity-95">
+              <span>Visit Live Site</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+            <button onclick="openPreviewModal('Go Kitchen Web App', 'https://go-kitchen-app.vercel.app/', 'Responsive culinary and food ordering platform built for fast meal discovery and smooth mobile checkout.')" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-green-300 text-xs font-mono transition-all" title="Interactive Preview">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 3: Go Kitchen AI Studio Prototype -->
+        <article data-category="webapp" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal group cursor-pointer">
+          <div>
+            <!-- Clickable Visual UI Mockup Banner -->
+            <a href="https://copy-of-go-kitchen.ai.studio/" target="_blank" rel="noopener noreferrer" class="block h-56 bg-gradient-to-br from-sky-900/70 via-navy-800 to-navy-950 relative p-4 border-b border-white/10 overflow-hidden">
+              <div class="w-full h-full rounded-xl bg-navy-950/90 border border-white/15 p-3 flex flex-col justify-between shadow-2xl group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-sky-300 bg-blue-500/15 px-2 py-0.5 rounded">copy-of-go-kitchen.ai.studio</span>
+                </div>
+                <!-- Mini AI Studio Visual -->
+                <div class="my-2 p-2.5 rounded-lg bg-blue-500/10 border border-sky-400/25 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-yellow-400/20 text-yellow-300 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  </div>
+                  <div class="space-y-1.5 flex-1">
+                    <div class="h-2 w-3/4 bg-sky-400/40 rounded"></div>
+                    <div class="h-1.5 w-full bg-white/20 rounded"></div>
+                    <div class="h-1.5 w-2/3 bg-green-400/30 rounded"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-microchip text-sky-400"></i> Go Kitchen AI Studio</span>
+                  <span class="text-sky-300 font-mono text-[10px]">PROTOTYPE &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <a href="https://copy-of-go-kitchen.ai.studio/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">
+                  Go Kitchen AI Prototype
+                </a>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-sky-300 text-[10px] font-mono">AI STUDIO</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Interactive AI-powered culinary experience built in Google AI Studio, showcasing rapid AI-assisted prototyping, intelligent recipe/menu workflows, and modern front-end design.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-[11px] font-mono text-sky-300">Google AI Studio</span>
+                <span class="px-2.5 py-1 rounded-md bg-green-500/15 text-[11px] font-mono text-green-300">AI Integration</span>
+                <span class="px-2.5 py-1 rounded-md bg-yellow-400/15 text-[11px] font-mono text-yellow-300">Interactive App</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex gap-2.5">
+            <a href="https://copy-of-go-kitchen.ai.studio/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 text-navy-950 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 hover:opacity-95">
+              <span>Open AI App</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+            <button onclick="openPreviewModal('Go Kitchen AI Studio Prototype', 'https://copy-of-go-kitchen.ai.studio/', 'AI-assisted culinary prototype built in Google AI Studio featuring smart recipe and menu workflows.')" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-sky-300 text-xs font-mono transition-all" title="Interactive Preview">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 4: Ocean View Real Estate Agency -->
+        <article data-category="realestate webapp" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal group cursor-pointer">
+          <div>
+            <a href="#connect" onclick="selectInquiryCategory('Real Estate')" class="block h-56 bg-gradient-to-br from-yellow-900/40 via-navy-800 to-navy-950 relative p-4 border-b border-white/10 overflow-hidden">
+              <div class="w-full h-full rounded-xl bg-navy-950/90 border border-white/15 p-3 flex flex-col justify-between shadow-2xl group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-[10px] font-mono text-yellow-400">OCEAN VIEW REAL ESTATE</span>
+                  <span class="px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-300 text-[9px] font-mono">VERIFIED LISTINGS</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 my-2">
+                  <div class="rounded-lg bg-navy-800 border border-yellow-400/25 p-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-house-chimney text-yellow-400 text-lg"></i>
+                    <div>
+                      <div class="text-[10px] font-bold text-white">Residential</div>
+                      <div class="text-[9px] text-slate-400">Duplexes &amp; Flats</div>
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-navy-800 border border-sky-400/25 p-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-building text-sky-400 text-lg"></i>
+                    <div>
+                      <div class="text-[10px] font-bold text-white">Commercial</div>
+                      <div class="text-[9px] text-slate-400">Offices &amp; Land</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-key text-red-400"></i> Property &amp; PropTech Portal</span>
+                  <span class="text-yellow-400 font-mono text-[10px]">INQUIRE &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-yellow-400 transition-colors">Ocean View Real Estate</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Real estate brokerage and digital property platform specializing in residential and commercial property listings, client advisory, and automated tenant &amp; rent management systems.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-yellow-400/15 text-[11px] font-mono text-yellow-300">Property Agency</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-[11px] font-mono text-sky-300">Listings Portal</span>
+                <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-[11px] font-mono text-red-300">Automation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2">
+            <a href="#connect" onclick="selectInquiryCategory('Real Estate')" class="w-full py-3 px-4 rounded-xl bg-yellow-400/15 hover:bg-yellow-400 text-yellow-300 hover:text-navy-950 border border-yellow-400/35 font-bold text-sm transition-all flex items-center justify-center gap-2">
+              <span>Inquire About Properties</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5: Aroma & Ember Coffee -->
+        <article data-category="ecommerce" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal group cursor-pointer">
+          <div>
+            <a href="#connect" onclick="selectInquiryCategory('Web Development')" class="block h-56 bg-gradient-to-br from-red-900/40 via-navy-800 to-navy-950 relative p-4 border-b border-white/10 overflow-hidden">
+              <div class="w-full h-full rounded-xl bg-navy-950/90 border border-white/15 p-3 flex flex-col justify-between shadow-2xl group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-[10px] font-mono text-red-400">AROMA &amp; EMBER COFFEE</span>
+                  <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 text-[9px] font-mono">BOUTIQUE E-COMMERCE</span>
+                </div>
+                <div class="my-2 p-2.5 rounded-lg bg-navy-800 border border-red-400/25 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-mug-hot"></i>
+                  </div>
+                  <div class="space-y-1 flex-1">
+                    <div class="text-xs font-bold text-white">Artisanal Roast Storefront</div>
+                    <div class="text-[10px] text-slate-400">Admin Inventory + AI Customer Barista</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-store text-yellow-400"></i> Custom Brand Store</span>
+                  <span class="text-red-400 font-mono text-[10px]">REQUEST BUILD &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-red-400 transition-colors">Aroma &amp; Ember Coffee</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Artisanal coffee shop e-commerce web platform featuring custom product cards, roast profiles, integrated administrative inventory portal, and conversational AI customer support.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-[11px] font-mono text-red-300">Boutique Store</span>
+                <span class="px-2.5 py-1 rounded-md bg-yellow-400/15 text-[11px] font-mono text-yellow-300">Admin Dashboard</span>
+                <span class="px-2.5 py-1 rounded-md bg-green-500/15 text-[11px] font-mono text-green-300">AI Chat</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2">
+            <a href="#connect" onclick="selectInquiryCategory('Web Development')" class="w-full py-3 px-4 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-300 hover:text-white border border-red-400/35 font-bold text-sm transition-all flex items-center justify-center gap-2">
+              <span>Request Custom Storefront</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROFILES & DIRECT CONTACT SECTION (Facebook Removed, WhatsApp & obhas01@gmail.co Added) -->
+  <section id="connect" class="py-20 sm:py-28 bg-navy-800/50 border-t border-blue-500/15 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+        
+        <!-- Left Column: Social Accounts & Direct Contact -->
+        <div class="lg:col-span-5 reveal">
+          <span class="text-yellow-400 font-mono text-xs uppercase tracking-widest">Connect With Obha</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+            WhatsApp, Socials &amp; Direct Email
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+            Reach out directly on WhatsApp, connect on LinkedIn, or follow Obha's software builds, IT insights, and real estate updates.
+          </p>
+
+          <!-- Social & Direct Channels Grid (WhatsApp, LinkedIn, GitHub, Instagram) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+            <!-- WhatsApp (Direct Clickable) -->
+            <a href="https://wa.me/2348187924887" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 border-green-500/30 hover:border-green-400 group">
+              <div class="w-11 h-11 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-white text-sm">WhatsApp</div>
+                <div class="text-xs text-green-400 font-mono truncate">08187924887</div>
+              </div>
+            </a>
+
+            <!-- LinkedIn (Pre-linked) -->
+            <a id="social-linkedin" href="https://www.linkedin.com/in/owolola-gabriel-446812213" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 border-blue-500/30 hover:border-sky-400 group">
+              <div class="w-11 h-11 rounded-xl bg-blue-500/20 text-sky-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-white text-sm">LinkedIn</div>
+                <div class="text-xs text-sky-400 truncate">Owolola Gabriel</div>
+              </div>
+            </a>
+
+            <!-- GitHub -->
+            <a id="social-github" href="#github" onclick="handleSocialClick(event, 'github', 'GitHub')" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-yellow-400/50 group">
+              <div class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-white text-sm">GitHub</div>
+                <div id="label-github" class="text-xs text-slate-400 truncate">Click to set URL</div>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a id="social-instagram" href="#instagram" onclick="handleSocialClick(event, 'instagram', 'Instagram')" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-pink-500/50 group">
+              <div class="w-11 h-11 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-white text-sm">Instagram</div>
+                <div id="label-instagram" class="text-xs text-slate-400 truncate">Click to set URL</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Quick Customize Links Helper -->
+          <div class="mb-6 flex items-center justify-between px-4 py-3 rounded-2xl bg-blue-500/15 border border-blue-400/25 text-xs">
+            <span class="text-sky-200">Need to attach your GitHub or Instagram handle?</span>
+            <button onclick="openLinksModal()" class="font-mono font-bold text-yellow-400 hover:underline">
+              Set URLs &rarr;
+            </button>
+          </div>
+
+          <!-- Official Business Email Copy Card -->
+          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4 border-yellow-400/25">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-mono text-slate-400 uppercase">Official Business Email</div>
+                <a href="mailto:obhas01@gmail.co" class="text-white hover:text-yellow-400 font-bold text-sm sm:text-base truncate block" id="business-email-text">obhas01@gmail.co</a>
+              </div>
+            </div>
+            <button onclick="copyBusinessEmail()" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-navy-950 text-xs font-extrabold transition-all shrink-0 flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Project & Service Inquiry Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="glass-card rounded-3xl p-6 sm:p-10 border-blue-500/25">
+            <h3 class="text-2xl font-bold text-white mb-2">Send a Project or Service Inquiry</h3>
+            <p class="text-slate-400 text-sm mb-7">
+              Need a custom website, IT support consultation, network setup, or real estate assistance? Send a message or launch directly via WhatsApp.
+            </p>
+
+            <form id="inquiry-form" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">Your Name *</label>
+                  <input type="text" id="sender-name" required placeholder="e.g. Chinedu Adeyemi" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition-colors text-sm" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">Email Address *</label>
+                  <input type="email" id="sender-email" required placeholder="you@company.com" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition-colors text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="service-category" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">Service Category</label>
+                <select id="service-category" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/90 border border-white/15 text-white focus:outline-none focus:border-yellow-400 transition-colors text-sm">
+                  <option value="Web Development">Full-Stack Web Development &amp; E-Commerce</option>
+                  <option value="IT Support">IT Support &amp; System Troubleshooting</option>
+                  <option value="Networking & Cloud">Networking &amp; Cloud Computing</option>
+                  <option value="Real Estate">Real Estate &amp; Property Inquiry (Ocean View)</option>
+                  <option value="Technical Tutoring">Technical Tutoring &amp; Mentorship</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="project-message" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">Project Details / Message *</label>
+                <textarea id="project-message" rows="4" required placeholder="Tell Obha about your website goals, IT infrastructure needs, or property requirements..." class="w-full px-4 py-3.5 rounded-xl bg-navy-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition-colors text-sm resize-none"></textarea>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <button type="submit" class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-yellow-400 via-green-400 to-sky-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-blue-600/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                  <span>Send via Email</span>
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+                <button type="button" onclick="sendViaWhatsApp()" class="w-full py-4 px-5 rounded-xl bg-green-500 hover:bg-green-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-green-500/20 transition-all flex items-center justify-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span>Send via WhatsApp</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Animated Confirmation State (Hidden by default) -->
+            <div id="form-success-box" class="hidden mt-6 p-6 rounded-2xl bg-green-500/15 border border-green-500/35 text-center">
+              <div class="w-12 h-12 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h4 class="text-white font-bold text-lg mb-1">Inquiry Ready &amp; Logged!</h4>
+              <p class="text-slate-300 text-sm mb-4" id="form-success-summary">
+                Thank you for reaching out to OBHAS WEB GLOBAL SERVICES.
+              </p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <a id="mailto-fallback-btn" href="mailto:obhas01@gmail.co" class="px-4 py-2 rounded-xl bg-yellow-400 text-navy-950 font-bold text-xs hover:opacity-90 transition-all">
+                  Open in Email Client
+                </a>
+                <button onclick="resetInquiryForm()" class="px-4 py-2 rounded-xl bg-white/10 text-white font-semibold text-xs hover:bg-white/15 transition-all">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 bg-navy-950 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-9 rounded-lg bg-navy-800 border border-yellow-400/30 p-1 flex items-center justify-center">
+          <svg viewBox="0 0 140 105" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 27 L45 10 L67 27" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M45 33 A26 26 0 1 0 70 64" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+            <path d="M21 51 A26 26 0 0 1 70 55" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+            <path d="M75 34 H93 C102 34 107 39 107 46 C107 52 102 56 95 58 C103 60 109 65 109 73 C109 81 102 86 92 86 H75 Z" fill="#22c55e"/>
+            <circle cx="122" cy="62" r="5" fill="#ef4444"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-white font-extrabold text-sm">OBHAS WEB GLOBAL SERVICES</div>
+          <div class="text-xs font-mono text-slate-400">CAC BN: 9790657 • WhatsApp: 08187924887</div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-400 text-center sm:text-right">
+        &copy; <span id="current-year">2026</span> OBHAS WEB GLOBAL SERVICES. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: LIVE PROJECT PREVIEW -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card bg-navy-900 rounded-3xl max-w-4xl w-full overflow-hidden border border-yellow-400/35 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-navy-950/70">
+        <div>
+          <h3 id="preview-modal-title" class="text-base sm:text-lg font-bold text-white">Project Preview</h3>
+          <p id="preview-modal-desc" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a id="preview-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-navy-950 font-extrabold text-xs flex items-center gap-1.5">
+            <span>Open Full Site</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500/30 text-slate-300 hover:text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="relative flex-1 bg-navy-950 min-h-[380px] sm:min-h-[480px]">
+        <iframe id="preview-modal-iframe" src="about:blank" title="Live Site Preview" class="w-full h-[460px] border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOMIZE SOCIAL LINKS (Facebook Removed) -->
+  <div id="links-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card bg-navy-900 rounded-3xl max-w-md w-full p-6 sm:p-8 border border-yellow-400/35 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-link text-yellow-400"></i>
+          <h3 class="text-lg font-bold text-white">Customize Social Links</h3>
+        </div>
+        <button onclick="closeLinksModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-400 mb-5 leading-relaxed">
+        Paste your exact profile URLs below so visitors can click straight through to your accounts.
+      </p>
+
+      <form id="social-links-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">LinkedIn URL</label>
+          <input type="url" id="input-linkedin" value="https://www.linkedin.com/in/owolola-gabriel-446812213" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-xs focus:outline-none focus:border-yellow-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">GitHub URL</label>
+          <input type="url" id="input-github" placeholder="https://github.com/yourusername" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-xs focus:outline-none focus:border-yellow-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">Instagram URL</label>
+          <input type="url" id="input-instagram" placeholder="https://instagram.com/yourhandle" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-xs focus:outline-none focus:border-yellow-400" />
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeLinksModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-green-400 text-navy-950 text-xs font-extrabold">
+            Save Social Links
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS -->
+  <script>
+    // =========================================================================
+    // 1. INTERACTIVE NETWORK-NODE PARTICLE CANVAS (Logo Palette: Blue, Yellow, Green, Red)
+    // =========================================================================
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null, radius: 140 };
+
+    const brandNodeColors = [
+      'rgba(56, 189, 248, 0.85)',  // Blue
+      'rgba(250, 204, 21, 0.85)',  // Yellow
+      'rgba(34, 197, 94, 0.85)',   // Green
+      'rgba(239, 68, 68, 0.75)'    // Touch of Red
+    ];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      initParticles();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    window.addEventListener('mouseout', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    class NodeParticle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.65;
+        this.vy = (Math.random() - 0.5) * 0.65;
+        this.size = Math.random() * 2.2 + 1.4;
+        // Weight toward blue, yellow, green with ~15% red accents
+        const r = Math.random();
+        if (r < 0.35) this.color = brandNodeColors[0];
+        else if (r < 0.65) this.color = brandNodeColors[1];
+        else if (r < 0.88) this.color = brandNodeColors[2];
+        else this.color = brandNodeColors[3];
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < mouse.radius) {
+            const force = (mouse.radius - dist) / mouse.radius;
+            this.x -= (dx / dist) * force * 1.2;
+            this.y -= (dy / dist) * force * 1.2;
+          }
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor((canvas.width * canvas.height) / 13500), 85);
+      for (let i = 0; i < count; i++) {
+        particles.push(new NodeParticle());
+      }
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.2 * (1 - dist / 130)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+
+    // =========================================================================
+    // 2. TYPING / ROLE SWITCHER EFFECT
+    // =========================================================================
+    const roles = [
+      'Full-Stack Web Developer',
+      'IT Support Specialist',
+      'Networking & Cloud Engineer',
+      'Real Estate & Property Ventures'
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typedElement = document.getElementById('typed-role');
+
+    function typeRoleLoop() {
+      const currentRole = roles[roleIndex];
+      if (isDeleting) {
+        typedElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typedElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 42 : 85;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 350;
+      }
+
+      setTimeout(typeRoleLoop, speed);
+    }
+
+    // =========================================================================
+    // 3. SCROLL-TRIGGERED REVEAL ANIMATIONS
+    // =========================================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('active');
+          }, idx * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // =========================================================================
+    // 4. INTERACTIVE 3D-TILT HOVER EFFECT ON SERVICE CARDS
+    // =========================================================================
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4;
+        const rotateY = ((x - centerX) / centerX) * 4;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // =========================================================================
+    // 5. PROJECT CATEGORY FILTERING & INTERACTIVE PREVIEW MODAL
+    // =========================================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-yellow-400', 'text-navy-950');
+          b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.add('active', 'bg-yellow-400', 'text-navy-950');
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'flex';
+            setTimeout(() => card.classList.add('active'), 20);
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function openPreviewModal(title, url, description) {
+      const modal = document.getElementById('preview-modal');
+      document.getElementById('preview-modal-title').textContent = title;
+      document.getElementById('preview-modal-desc').textContent = description;
+      document.getElementById('preview-modal-external').href = url;
+      document.getElementById('preview-modal-iframe').src = url;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      document.getElementById('preview-modal-iframe').src = 'about:blank';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 6. SOCIAL LINKS CUSTOMIZER (LinkedIn, GitHub, Instagram only)
+    // =========================================================================
+    const defaultSocials = {
+      linkedin: 'https://www.linkedin.com/in/owolola-gabriel-446812213',
+      github: '',
+      instagram: ''
+    };
+
+    function loadSocialLinks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('obhas_social_links_v2')) || defaultSocials;
+        applySocialLinks(saved);
+      } catch (e) {
+        applySocialLinks(defaultSocials);
+      }
+    }
+
+    function applySocialLinks(links) {
+      if (links.linkedin) {
+        document.getElementById('social-linkedin').href = links.linkedin;
+        document.getElementById('input-linkedin').value = links.linkedin;
+      }
+      ['github', 'instagram'].forEach((platform) => {
+        const anchor = document.getElementById(`social-${platform}`);
+        const label = document.getElementById(`label-${platform}`);
+        const input = document.getElementById(`input-${platform}`);
+        if (links[platform] && links[platform].startsWith('http')) {
+          anchor.href = links[platform];
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          label.textContent = links[platform].replace(/^https?:\/\/(www\.)?/, '');
+          label.classList.remove('text-slate-400');
+          label.classList.add('text-yellow-400');
+          input.value = links[platform];
+        } else {
+          anchor.href = `#${platform}`;
+          anchor.removeAttribute('target');
+          label.textContent = 'Click to set URL';
+          label.classList.add('text-slate-400');
+          label.classList.remove('text-yellow-400');
+        }
+      });
+    }
+
+    function handleSocialClick(e, platform, labelName) {
+      const anchor = document.getElementById(`social-${platform}`);
+      if (anchor.getAttribute('href').startsWith('#')) {
+        e.preventDefault();
+        openLinksModal();
+        showToast(`Add your ${labelName} URL to activate this link.`, 'info');
+      }
+    }
+
+    function openLinksModal() {
+      const modal = document.getElementById('links-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLinksModal() {
+      const modal = document.getElementById('links-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('social-links-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updated = {
+        linkedin: document.getElementById('input-linkedin').value.trim() || defaultSocials.linkedin,
+        github: document.getElementById('input-github').value.trim(),
+        instagram: document.getElementById('input-instagram').value.trim()
+      };
+      try {
+        localStorage.setItem('obhas_social_links_v2', JSON.stringify(updated));
+      } catch (err) {}
+      applySocialLinks(updated);
+      closeLinksModal();
+      showToast('Social profile links updated!', 'success');
+    });
+
+    // =========================================================================
+    // 7. CLIPBOARD COPY, WHATSAPP & EMAIL INQUIRY FORM
+    // =========================================================================
+    function copyBusinessEmail() {
+      const email = 'obhas01@gmail.co';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied obhas01@gmail.co to clipboard!', 'success');
+    }
+
+    function selectInquiryCategory(cat) {
+      const select = document.getElementById('service-category');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.includes(cat)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    function sendViaWhatsApp() {
+      const name = document.getElementById('sender-name').value.trim() || 'A Prospective Client';
+      const category = document.getElementById('service-category').value;
+      const message = document.getElementById('project-message').value.trim() || 'I would like to discuss a project with OBHAS WEB GLOBAL SERVICES.';
+      const text = encodeURIComponent(`Hello Obha,\n\nMy name is ${name}.\nService: ${category}\n\n${message}`);
+      window.open(`https://wa.me/2348187924887?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const category = document.getElementById('service-category').value;
+      const message = document.getElementById('project-message').value.trim();
+
+      const subject = encodeURIComponent(`[OBHAS Inquiry] ${category} - from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCategory: ${category}\n\nMessage:\n${message}`);
+      document.getElementById('mailto-fallback-btn').href = `mailto:obhas01@gmail.co?subject=${subject}&body=${body}`;
+
+      document.getElementById('form-success-summary').textContent =
+        `Thank you, ${name}! Your ${category} inquiry is ready for OBHAS WEB GLOBAL SERVICES.`;
+      document.getElementById('inquiry-form').classList.add('hidden');
+      document.getElementById('form-success-box').classList.remove('hidden');
+      showToast('Inquiry prepared! Click "Open in Email Client" or await response.', 'success');
+    });
+
+    function resetInquiryForm() {
+      document.getElementById('inquiry-form').reset();
+      document.getElementById('inquiry-form').classList.remove('hidden');
+      document.getElementById('form-success-box').classList.add('hidden');
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // Toast Notification Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const icon = type === 'success' ? 'fa-circle-check text-green-400' : 'fa-circle-info text-yellow-400';
+      toast.className = 'glass-card bg-navy-900/95 border border-yellow-400/35 text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm flex items-center gap-2.5 pointer-events-auto transition-all duration-300';
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Initialize on window load
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      animateNetwork();
+      typeRoleLoop();
+      loadSocialLinks();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
